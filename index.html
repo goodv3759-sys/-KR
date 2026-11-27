@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#8d1b52">
+  <title>وزارة الصحة | سيرفر KR</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #8d1b52;
+      --primary-dark: #651039;
+      --accent: #b62b68;
+      --text: #20202a;
+      --muted: #716b76;
+      --surface: #ffffff;
+      --surface-soft: #fbf7fa;
+      --border: #eadce4;
+      --shadow: 0 16px 40px rgba(105, 16, 57, .10);
+      --nav-height: 78px;
+    }
+
+    [data-theme="dark"] {
+      --text: #f8eff4;
+      --muted: #cbbbc4;
+      --surface: #1b1620;
+      --surface-soft: #241923;
+      --border: #3f2938;
+      --shadow: 0 16px 40px rgba(0, 0, 0, .28);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Cairo", Tahoma, sans-serif;
+      color: var(--text);
+      background: var(--surface-soft);
+      transition: background .25s ease, color .25s ease;
+    }
+    button, a { font: inherit; }
+    button { cursor: pointer; }
+
+    .loader {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      display: grid;
+      place-items: center;
+      background: #fff;
+      transition: opacity .5s ease, visibility .5s ease;
+    }
+    .loader.hidden { opacity: 0; visibility: hidden; }
+    .loader-card { text-align: center; color: var(--primary); }
+    .loader-mark {
+      width: 82px;
+      height: 82px;
+      margin: 0 auto 18px;
+      border: 5px solid #f2dce6;
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      display: grid;
+      place-items: center;
+    }
+    .loader-mark::after {
+      content: "+";
+      font: 700 48px/1 Tahoma;
+      animation: counterspin 1s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes counterspin { to { transform: rotate(-360deg); } }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      height: var(--nav-height);
+      background: color-mix(in srgb, var(--surface) 94%, transparent);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      max-width: 1180px;
+      height: 100%;
+      margin: auto;
+      padding: 0 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--text);
+      text-decoration: none;
+      min-width: max-content;
+    }
+    .brand-mark {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      font-size: 30px;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(141, 27, 82, .22);
+    }
+    .brand-text strong { display: block; font-size: 17px; }
+    .brand-text span { display: block; color: var(--muted); font-size: 12px; margin-top: 3px; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .nav-link {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 10px 12px;
+      border-radius: 10px;
+      transition: .2s ease;
+      white-space: nowrap;
+    }
+    .nav-link:hover, .nav-link.active {
+      color: var(--primary);
+      background: rgba(141, 27, 82, .08);
+    }
+    .theme-toggle, .menu-toggle {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+    }
+    .menu-toggle { display: none; }
+
+    main { min-height: calc(100vh - var(--nav-height)); }
+    .page { display: none; animation: reveal .35s ease; }
+    .page.active { display: block; }
+    @keyframes reveal {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .container { max-width: 1180px; margin: auto; padding: 34px 22px 64px; }
+    .hero {
+      min-height: 430px;
+      border-radius: 28px;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      align-items: center;
+      padding: 56px;
+      color: #fff;
+      background:
+        radial-gradient(circle at 88% 20%, rgba(255,255,255,.16) 0 5%, transparent 5.5%),
+        linear-gradient(120deg, rgba(78, 11, 43, .96), rgba(141, 27, 82, .86)),
+        repeating-linear-gradient(45deg, #761746 0 20px, #8d1b52 20px 40px);
+      box-shadow: var(--shadow);
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 310px;
+      height: 310px;
+      left: -90px;
+      bottom: -170px;
+      border: 46px solid rgba(255,255,255,.07);
+      border-radius: 50%;
+    }
+    .hero-content { position: relative; max-width: 650px; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+      padding: 8px 12px;
+      border: 1px solid rgba(255,255,255,.24);
+      background: rgba(255,255,255,.10);
+      border-radius: 999px;
+      font-size: 13px;
+    }
+    .hero h1 { margin: 0 0 16px; font-size: clamp(34px, 5vw, 58px); line-height: 1.2; }
+    .hero p { max-width: 600px; margin: 0 0 28px; line-height: 1.9; color: rgba(255,255,255,.88); }
+    .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      border: 0;
+      border-radius: 12px;
+      padding: 13px 18px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 10px 22px rgba(141,27,82,.18); }
+    .btn-light { background: #fff; color: var(--primary); }
+    .btn-outline { border: 1px solid var(--border); background: var(--surface); color: var(--text); }
+
+    .section-heading { margin: 38px 0 18px; display: flex; align-items: end; justify-content: space-between; gap: 16px; }
+    .section-heading h2 { margin: 0; font-size: clamp(24px, 3vw, 34px); }
+    .section-heading p { margin: 6px 0 0; color: var(--muted); }
+    .grid { display: grid; gap: 16px; }
+    .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    .grid-2 { grid-template-columns: repeat(2, 1fr); }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 8px 24px rgba(105,16,57,.04);
+    }
+    .card-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: rgba(141,27,82,.09);
+      color: var(--primary);
+      font-size: 22px;
+      margin-bottom: 14px;
+    }
+    .card h3 { margin: 0 0 8px; }
+    .card p { margin: 0; color: var(--muted); line-height: 1.8; }
+
+    .leadership-card { text-align: center; }
+    .avatar {
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 16px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #fff, #efdae4);
+      border: 5px solid var(--surface);
+      box-shadow: 0 0 0 2px var(--border);
+      color: var(--primary);
+      font-size: 44px;
+    }
+    [data-theme="dark"] .avatar { background: linear-gradient(145deg, #34232e, #241923); }
+    .role { color: var(--primary); font-weight: 700; margin: 5px 0 10px; }
+    .prototype { display: inline-block; margin-top: 12px; color: var(--muted); font-size: 12px; }
+
+    .status-card { position: relative; overflow: hidden; }
+    .status-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 5px;
+      background: var(--primary);
+    }
+    .status-card.closed::before { background: #9d9aa0; }
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      padding: 6px 9px;
+      border-radius: 999px;
+      background: #edf7ef;
+      color: #247337;
+    }
+    [data-theme="dark"] .status { background: #19351f; color: #98d5a5; }
+    .status.closed-status { background: #efedef; color: #777179; }
+    [data-theme="dark"] .status.closed-status { background: #312a30; color: #bcb4b9; }
+    .status-meta { display: flex; justify-content: space-between; align-items: center; margin: 16px 0; color: var(--muted); font-size: 13px; }
+
+    .list { margin: 14px 0 0; padding: 0; list-style: none; }
+    .list li { position: relative; padding: 8px 28px 8px 0; line-height: 1.7; color: var(--muted); }
+    .list li::before {
+      content: "✓";
+      position: absolute;
+      right: 0;
+      width: 20px;
+      height: 20px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: rgba(141,27,82,.09);
+      color: var(--primary);
+      font-size: 12px;
+    }
+
+    .rank-card { border-right: 5px solid var(--primary); }
+    .rank-card h3 { color: var(--primary); }
+    .rank-card ul, .rank-card ol { margin: 12px 0 0; padding-right: 24px; line-height: 2; color: var(--muted); }
+    .rank-card ol li::marker { color: var(--primary); font-weight: 700; }
+
+    .notice {
+      margin-top: 28px;
+      border: 1px solid #dec9b8;
+      background: #fff8ef;
+      color: #725334;
+      border-radius: 14px;
+      padding: 16px 18px;
+      line-height: 1.8;
+    }
+    [data-theme="dark"] .notice { background: #33291f; border-color: #574433; color: #decab4; }
+
+    .discord-float {
+      position: fixed;
+      left: 22px;
+      bottom: 22px;
+      z-index: 40;
+      width: 54px;
+      height: 54px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      background: #5865f2;
+      color: #fff;
+      box-shadow: 0 12px 28px rgba(88,101,242,.32);
+      text-decoration: none;
+    }
+    .discord-float svg { width: 30px; height: 30px; }
+
+    @media (max-width: 900px) {
+      .nav-links {
+        position: absolute;
+        top: calc(var(--nav-height) - 1px);
+        right: 12px;
+        left: 12px;
+        display: none;
+        padding: 10px;
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        background: var(--surface);
+        box-shadow: var(--shadow);
+      }
+      .nav-links.open { display: grid; }
+      .nav-link { text-align: right; }
+      .menu-toggle { display: grid; }
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+      .hero { padding: 42px 34px; }
+    }
+    @media (max-width: 620px) {
+      :root { --nav-height: 68px; }
+      .nav { padding: 0 14px; }
+      .brand-mark { width: 42px; height: 42px; border-radius: 12px; }
+      .brand-text strong { font-size: 15px; }
+      .brand-text span { display: none; }
+      .container { padding: 18px 14px 48px; }
+      .hero { min-height: 390px; padding: 32px 22px; border-radius: 20px; }
+      .hero h1 { font-size: 34px; }
+      .hero p { font-size: 14px; }
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .section-heading { align-items: start; }
+      .discord-float { left: 14px; bottom: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="loader" id="loader" aria-label="جار التحميل">
+    <div class="loader-card">
+      <div class="loader-mark"></div>
+      <strong>وزارة الصحة</strong>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <nav class="nav" aria-label="التنقل الرئيسي">
+      <a class="brand" href="#" data-page="home">
+        <div class="brand-mark" aria-label="شعار وزارة الصحة">+</div>
+        <div class="brand-text">
+          <strong>وزارة الصحة</strong>
+          <span>بوابة الخدمات التابعة لـ KR</span>
+        </div>
+      </a>
+
+      <div class="nav-links" id="navLinks">
+        <button class="nav-link active" data-page="home">الرئيسية</button>
+        <button class="nav-link" data-page="leadership">قيادة الوزارة</button>
+        <button class="nav-link" data-page="applications">حالة التقديمات</button>
+        <button class="nav-link" data-page="services">الأنظمة والخدمات</button>
+        <button class="nav-link" data-page="ranks">الرتب والمناصب</button>
+      </div>
+
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="تغيير الوضع">◐</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="فتح القائمة">☰</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page active" id="home">
+      <div class="container">
+        <div class="hero">
+          <div class="hero-content">
+            <div class="eyebrow">البوابة الرسمية للخدمات الصحية</div>
+            <h1>صحتكم مسؤولية، وخدمتكم شرف</h1>
+            <p>تجربة موحدة للتعرف على أنظمة وزارة الصحة، التقديم للوظائف والمناصب، ومتابعة حالتك داخل سيرفر KR.</p>
+            <div class="hero-actions">
+              <button class="btn btn-light" data-page="applications">عرض التقديمات</button>
+              <button class="btn" style="background:rgba(255,255,255,.14); color:#fff; border:1px solid rgba(255,255,255,.25)" data-page="services">استكشاف الخدمات</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-heading">
+          <div>
+            <h2>مميزات البوابة</h2>
+            <p>خدمات واضحة ومنظمة تسهّل الوصول</p>
+          </div>
+        </div>
+        <div class="grid grid-3">
+          <article class="card">
+            <div class="card-icon">⚕</div>
+            <h3>خدمة الإسعاف</h3>
+            <p>إرشادات منظمة لطلب المساعدة وتحديد نوع الحالة والعلاج المطلوب.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">✓</div>
+            <h3>متابعة التقديمات</h3>
+            <p>اطّلع على الفرص المتاحة وحالة التقديمات والموعد النهائي بكل وضوح.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">♜</div>
+            <h3>الترتيب الوظيفي</h3>
+            <p>تعرف على القيادة والكادر الطبي والإسعافي ومستويات الصلاحيات.</p>
+          </article>
+        </div>
+
+        <div class="section-heading">
+          <div>
+            <h2>كلمة القيادة</h2>
+            <p>رسالة ترحيب من إدارة وزارة الصحة</p>
+          </div>
+        </div>
+        <div class="card" style="border-right:5px solid var(--primary)">
+          <p style="font-size:17px; color:var(--text)">نفتخر بتقديم بيئة صحية منظمة وموثوقة لكل أفراد المجتمع. هدفنا رفع جودة الاستجابة، وتعزيز العمل الجماعي، وتوفير الفرص الوظيفية بمنظومة عادلة وشفافة.</p>
+          <strong style="display:block; margin-top:14px; color:var(--primary)">قيادة وزارة الصحة - سيرفر KR</strong>
+        </div>
+
+        <div class="notice">
+          تنويه: هذا الموقع نموذج عرض تجريبي تابع لسيرفر KR ولا يمثل جهة حكومية رسمية أو مصدرًا قانونيًا موثوقًا للمعلومات الواقعية.
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="leadership">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <h2>قيادة الوزارة</h2>
+            <p>الهيكل القيادي ومسؤوليات الإدارة العليا</p>
+          </div>
+        </div>
+        <div class="grid grid-3">
+          <article class="card leadership-card">
+            <div class="avatar">✚</div>
+            <h3>وزير الصحة</h3>
+            <p>الإشراف العام على الخطط التشغيلية والسياسات الصحية داخل سيرفر KR.</p>
+          </article>
+          <article class="card leadership-card">
+            <div class="avatar">✚</div>
+            <h3>نائب وزير الصحة</h3>
+            <p>متابعة التطوير التنظيمي ورفع جاهزية الفرق والكوادر الصحية.</p>
+          </article>
+          <article class="card leadership-card">
+            <div class="avatar">✚</div>
+            <h3>المستشار الصحي</h3>
+            <p>تقديم الاستشارات المهنية ودعم القرارات الطبية والإدارية.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="applications">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <h2>حالة التقديمات</h2>
+            <p>تابع الفرص المفتوحة وأرسل طلبك عبر القنوات المعتمدة</p>
+          </div>
+        </div>
+        <div class="grid grid-2">
+          <article class="card status-card">
+            <div class="status">مفتوح حاليًا</div>
+            <h3>تقديم الكادر الطبي</h3>
+            <p>مطلوب أطباء وفنيون مؤهلون للعمل وفق الأنظمة المعتمدة.</p>
+            <div class="status-meta"><span>يفتح باب التقديم: متاح</span><b>المستوى: متقدم</b></div>
+            <a class="btn btn-primary" href="#form-link" onclick="return false">فتح نموذج التقديم</a>
+          </article>
+          <article class="card status-card">
+            <div class="status">مفتوح حاليًا</div>
+            <h3>تقديم الطاقم الإسعافي</h3>
+            <p>فرصة الانضمام لفرق الاستجابة والتعامل مع الحالات الطارئة.</p>
+            <div class="status-meta"><span>يفتح باب التقديم: متاح</span><b>المستوى: مبتدئ</b></div>
+            <a class="btn btn-primary" href="#form-link" onclick="return false">فتح نموذج التقديم</a>
+          </article>
+          <article class="card status-card closed">
+            <div class="status status closed-status">مغلق حاليًا</div>
+            <h3>تقديم المناصب القيادية</h3>
+            <p>التقديم حاليًا غير متاح وسيتم الإعلان عند فتح الدورة التالية.</p>
+            <div class="status-meta"><span>الحالة: قيد المراجعة</span><b>المستوى: قيادي</b></div>
+            <button class="btn btn-outline" type="button" disabled>التقديم مغلق</button>
+          </article>
+          <article class="card status-card closed">
+            <div class="status closed-status">مغلق حاليًا</div>
+            <h3>التدريب الصحي المؤسسي</h3>
+            <p>اكتمل التسجيل في الدورة الحالية، ترقب الإعلان عن الدورة القادمة.</p>
+            <div class="status-meta"><span>الحالة: مكتمل</span><b>المستوى: تدريب</b></div>
+            <button class="btn btn-outline" type="button" disabled>التقديم مغلق</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="services">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <h2>الأنظمة والخدمات</h2>
+            <p>تعليمات أساسية للخدمة والاستجابة</p>
+          </div>
+        </div>
+        <div class="grid grid-2">
+          <article class="card">
+            <div class="card-icon">🚑</div>
+            <h3>طلب الإسعاف</h3>
+            <ul class="list">
+              <li>حدّد الموقع بدقة واربطه برمز واضح للمكان.</li>
+              <li>اذكر الحالة الصحية والعدد التقريبي للمصابين.</li>
+              <li>تجنب الإرسال المتكرر والتزم بتعليمات المنسق.</li>
+              <li>ابق متاحًا للتواصل حتى وصول الفريق.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <div class="card-icon">📋</div>
+            <h3>شروط القبول</h3>
+            <ul class="list">
+              <li>الالتزام بقواعد السيرفر وعدم مخالفة الأنظمة.</li>
+              <li>امتلاك خبرة مناسبة للرتبة أو الرغبة بالتدريب.</li>
+              <li>التفاعل المهني واحترام زملاء العمل والقيادة.</li>
+              <li>استكمال المقابلة والتدريب عند طلبهما.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <div class="card-icon">🩺</div>
+            <h3>الشهادات الصحية</h3>
+            <ul class="list">
+              <li>شهادة طبية للترخيص بالعمل داخل الجهة.</li>
+              <li>شهادة إسعافات أولية للطاقم الميداني.</li>
+              <li>شهادة تدريبية خاصة بمستوى الرتبة المطلوبة.</li>
+              <li>تحديث المستندات عند انتهاء صلاحيتها.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <div class="card-icon">🛡</div>
+            <h3>الأمن والاستجابة</h3>
+            <ul class="list">
+              <li>لا تشارك البيانات الشخصية الحساسة علنًا.</li>
+              <li>لا تستخدم جهة الوزارة إلا للأغراض المخصصة لها.</li>
+              <li>التواصل مع الطوارئ عبر القنوات المعتمدة.</li>
+              <li>بلغ عن الأخطاء أو سوء الاستخدام فورًا.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="ranks">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <h2>الرتب والمناصب</h2>
+            <p>السلم الوظيفي المعتمد داخل وزارة الصحة</p>
+          </div>
+        </div>
+        <div class="grid grid-2">
+          <article class="card rank-card">
+            <h3>مسار التمريض</h3>
+            <p>التدرج الوظيفي للكادر التمريضي.</p>
+            <ol>
+              <li>صحي مبتدئ</li>
+              <li>ممرض</li>
+              <li>ممرض متمرس</li>
+              <li>ممرض خبير</li>
+            </ol>
+          </article>
+          <article class="card rank-card">
+            <h3>مسار الطب والتخصصات</h3>
+            <p>التدرج الوظيفي للأطباء والاختصاصيين.</p>
+            <ol>
+              <li>دكتور</li>
+              <li>دكتور متمرس</li>
+              <li>دكتور خبير</li>
+              <li>مساعد جراح</li>
+              <li>جراح</li>
+              <li>أخصائي</li>
+              <li>استشاري</li>
+              <li>بروفيسور</li>
+            </ol>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <a class="discord-float" href="https://discord.gg/ksa-roleplay" target="_blank" rel="noopener noreferrer" aria-label="الانضمام إلى ديسكورد">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M20.32 4.37A18.27 18.27 0 0 0 15.7 2.9l-.57 1.18a16.9 16.9 0 0 0-6.26 0L8.3 2.9a18.4 18.4 0 0 0-4.63 1.47A19.1 19.1 0 0 0 1.2 17.1a18.4 18.4 0 0 0 5.63 2.82l1.34-2.08a11.9 11.9 0 0 1-2.1-1.02l.51-.39a13.2 13.2 0 0 0 11.84 0l.51.39c-.69.4-1.4.74-2.13 1.02l1.34 2.08a18.4 18.4 0 0 0 5.63-2.82 18.9 18.9 0 0 0-2.45-12.73ZM8.7 14.6c-1.08 0-1.97-.99-1.97-2.21S7.6 10.18 8.7 10.18c1.1 0 1.99.99 1.97 2.21 0 1.22-.87 2.21-1.97 2.21Zm6.6 0c-1.08 0-1.97-.99-1.97-2.21s.87-2.21 1.97-2.21c1.1 0 1.99.99 1.97 2.21 0 1.22-.87 2.21-1.97 2.21Z"/>
+    </svg>
+  </a>
+
+  <script>
+    const loader = document.getElementById("loader");
+    window.addEventListener("load", () => {
+      setTimeout(() => loader.classList.add("hidden"), 550);
+    });
+
+    const pages = document.querySelectorAll(".page");
+    function showPage(pageName) {
+      pages.forEach(page => page.classList.toggle("active", page.id === pageName));
+      document.querySelectorAll(".nav-link").forEach(link => {
+        link.classList.toggle("active", link.dataset.page === pageName);
+      });
+      document.getElementById("navLinks").classList.remove("open");
+      history.replaceState(null, "", "#" + pageName);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.querySelectorAll("[data-page]").forEach(control => {
+      control.addEventListener("click", event => {
+        event.preventDefault();
+        showPage(control.dataset.page);
+      });
+    });
+
+    document.getElementById("menuToggle").addEventListener("click", () => {
+      document.getElementById("navLinks").classList.toggle("open");
+    });
+
+    const themeToggle = document.getElementById("themeToggle");
+    const savedTheme = localStorage.getItem("kr-health-theme");
+    if (savedTheme === "dark") document.documentElement.dataset.theme = "dark";
+
+    themeToggle.addEventListener("click", () => {
+      const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = nextTheme === "dark" ? "dark" : "";
+      localStorage.setItem("kr-health-theme", nextTheme);
+      themeToggle.textContent = nextTheme === "dark" ? "☀" : "◐";
+    });
+
+    themeToggle.textContent = document.documentElement.dataset.theme === "dark" ? "☀" : "◐";
+
+    const initialPage = location.hash.slice(1);
+    if ([...pages].some(page => page.id === initialPage)) showPage(initialPage);
+  </script>
+</body>
+</html>
