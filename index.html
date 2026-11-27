@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#8d1b52">
-  <title>وزارة الصحة | سيرفر KR</title>
+  <title>Ministry of Health | MOH-KR</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -178,6 +178,26 @@
       bottom: -170px;
       border: 46px solid rgba(255,255,255,.07);
       border-radius: 50%;
+      animation: heroOrbit 18s linear infinite;
+    }
+    .hero::after {
+      content: "+";
+      position: absolute;
+      top: 50px;
+      left: 72px;
+      color: rgba(255,255,255,.10);
+      font-size: 180px;
+      font-weight: 300;
+      line-height: 1;
+      transform: rotate(12deg);
+      animation: floatMark 7s ease-in-out infinite;
+    }
+    @keyframes heroOrbit {
+      to { transform: rotate(360deg); }
+    }
+    @keyframes floatMark {
+      0%, 100% { transform: translateY(0) rotate(12deg); }
+      50% { transform: translateY(-18px) rotate(22deg); }
     }
     .hero-content { position: relative; max-width: 650px; }
     .eyebrow {
@@ -192,6 +212,15 @@
       font-size: 13px;
     }
     .hero h1 { margin: 0 0 16px; font-size: clamp(34px, 5vw, 58px); line-height: 1.2; }
+    .rotating-title {
+      display: inline-block;
+      min-height: 1.2em;
+      transition: opacity .35s ease, transform .35s ease;
+    }
+    .rotating-title.changing {
+      opacity: 0;
+      transform: translateY(12px);
+    }
     .hero p { max-width: 600px; margin: 0 0 28px; line-height: 1.9; color: rgba(255,255,255,.88); }
     .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
     .btn {
@@ -222,6 +251,12 @@
       border-radius: 18px;
       padding: 22px;
       box-shadow: 0 8px 24px rgba(105,16,57,.04);
+      transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+    }
+    .card:hover {
+      transform: translateY(-7px);
+      border-color: rgba(141,27,82,.28);
+      box-shadow: 0 18px 36px rgba(105,16,57,.10);
     }
     .card-icon {
       width: 46px;
@@ -361,6 +396,13 @@
       .section-heading { align-items: start; }
       .discord-float { left: 14px; bottom: 14px; }
     }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -400,7 +442,7 @@
         <div class="hero">
           <div class="hero-content">
             <div class="eyebrow">البوابة الرسمية للخدمات الصحية</div>
-            <h1>صحتكم مسؤولية، وخدمتكم شرف</h1>
+            <h1><span class="rotating-title" id="rotatingTitle">صحتكم مسؤولية، وخدمتكم شرف</span></h1>
             <p>تجربة موحدة للتعرف على أنظمة وزارة الصحة، التقديم للوظائف والمناصب، ومتابعة حالتك داخل سيرفر KR.</p>
             <div class="hero-actions">
               <button class="btn btn-light" data-page="applications">عرض التقديمات</button>
@@ -621,6 +663,31 @@
     window.addEventListener("load", () => {
       setTimeout(() => loader.classList.add("hidden"), 550);
     });
+
+    const rotatingTitle = document.getElementById("rotatingTitle");
+    const heroTitles = [
+      "صحتكم مسؤولية، وخدمتكم شرف",
+      "معكم في كل حالة",
+      "الرعاية تبدأ بخطوة",
+      "معًا لصحة أقوى",
+      "جودة الرعاية تبدأ معنا"
+    ];
+    const browserTitles = [
+      "Ministry of Health | MOH-KR",
+      "خدمات وزارة الصحة | MOH-KR",
+      "الرعاية الصحية | MOH-KR"
+    ];
+    let titleIndex = 0;
+
+    setInterval(() => {
+      titleIndex = (titleIndex + 1) % heroTitles.length;
+      rotatingTitle.classList.add("changing");
+      setTimeout(() => {
+        rotatingTitle.textContent = heroTitles[titleIndex];
+        document.title = browserTitles[titleIndex % browserTitles.length];
+        rotatingTitle.classList.remove("changing");
+      }, 350);
+    }, 3200);
 
     const pages = document.querySelectorAll(".page");
     function showPage(pageName) {
