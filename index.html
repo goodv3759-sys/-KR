@@ -3,46 +3,44 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#8d1b52">
+  <meta name="theme-color" content="#087c69">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self'; upgrade-insecure-requests">
-  <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=()">
-  <meta name="robots" content="index, follow">
-  <title>Ministry of Health | MOH-KR</title>
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>وزارة الصحة السعودية | MOH-KR</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --primary: #8d1b52;
-      --primary-dark: #651039;
-      --accent: #b62b68;
-      --text: #20202a;
-      --muted: #716b76;
+      --green: #087c69;
+      --green-dark: #075d52;
+      --mint: #dcefe9;
+      --teal: #20a090;
+      --ink: #18332f;
+      --muted: #6e817d;
       --surface: #ffffff;
-      --surface-soft: #fbf7fa;
-      --border: #eadce4;
-      --shadow: 0 16px 40px rgba(105, 16, 57, .10);
-      --nav-height: 78px;
+      --canvas: #f4f8f7;
+      --line: #dde9e6;
+      --nav-height: 82px;
+      --shadow: 0 18px 50px rgba(7, 93, 82, .12);
     }
-
     [data-theme="dark"] {
-      --text: #f8eff4;
-      --muted: #cbbbc4;
-      --surface: #1b1620;
-      --surface-soft: #241923;
-      --border: #3f2938;
-      --shadow: 0 16px 40px rgba(0, 0, 0, .28);
+      --ink: #eef7f4;
+      --muted: #a9bbb6;
+      --surface: #142420;
+      --canvas: #0e1c19;
+      --line: #29423d;
+      --mint: #1a3a34;
+      --shadow: 0 18px 50px rgba(0, 0, 0, .28);
     }
-
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
       font-family: "Cairo", Tahoma, sans-serif;
-      color: var(--text);
-      background: var(--surface-soft);
-      transition: background .25s ease, color .25s ease;
+      color: var(--ink);
+      background: var(--canvas);
+      transition: background .25s, color .25s;
     }
     button, a { font: inherit; }
     button { cursor: pointer; }
@@ -50,32 +48,15 @@
     .loader {
       position: fixed;
       inset: 0;
-      z-index: 999;
+      z-index: 1000;
       display: grid;
       place-items: center;
-      background: #fff;
-      transition: opacity .5s ease, visibility .5s ease;
+      background: var(--surface);
+      transition: opacity .55s, visibility .55s;
     }
     .loader.hidden { opacity: 0; visibility: hidden; }
-    .loader-card { text-align: center; color: var(--primary); }
-    .loader-mark {
-      width: 82px;
-      height: 82px;
-      margin: 0 auto 18px;
-      border: 5px solid #f2dce6;
-      border-top-color: var(--primary);
-      border-radius: 50%;
-      animation: spin 1s linear infinite;
-      display: grid;
-      place-items: center;
-    }
-    .loader-mark::after {
-      content: "+";
-      font: 700 48px/1 Tahoma;
-      animation: counterspin 1s linear infinite;
-    }
-    @keyframes spin { to { transform: rotate(360deg); } }
-    @keyframes counterspin { to { transform: rotate(-360deg); } }
+    .loader-logo { animation: loaderPulse 1.2s ease-in-out infinite; }
+    .loader-logo svg { width: 92px; height: 92px; }
 
     .topbar {
       position: sticky;
@@ -83,216 +64,210 @@
       z-index: 50;
       height: var(--nav-height);
       background: color-mix(in srgb, var(--surface) 94%, transparent);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
     }
     .nav {
-      max-width: 1180px;
+      max-width: 1240px;
       height: 100%;
       margin: auto;
-      padding: 0 22px;
+      padding: 0 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
+      gap: 16px;
     }
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
-      color: var(--text);
+      gap: 11px;
+      color: var(--ink);
       text-decoration: none;
       min-width: max-content;
     }
-    .brand-mark {
-      width: 48px;
-      height: 48px;
-      display: grid;
-      place-items: center;
-      border-radius: 14px;
-      background: linear-gradient(135deg, var(--primary), var(--accent));
-      color: #fff;
-      font-size: 30px;
-      font-weight: 700;
-      box-shadow: 0 8px 20px rgba(141, 27, 82, .22);
-    }
-    .brand-text strong { display: block; font-size: 17px; }
-    .brand-text span { display: block; color: var(--muted); font-size: 12px; margin-top: 3px; }
+    .brand svg { width: 54px; height: 54px; }
+    .brand strong { display: block; font-size: 18px; }
+    .brand span { display: block; margin-top: 2px; color: var(--muted); font-size: 11px; }
 
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
+    .nav-links { display: flex; align-items: center; gap: 3px; }
     .nav-link {
       border: 0;
       background: transparent;
       color: var(--muted);
       padding: 10px 12px;
-      border-radius: 10px;
-      transition: .2s ease;
+      border-radius: 12px;
       white-space: nowrap;
+      transition: .22s;
     }
     .nav-link:hover, .nav-link.active {
-      color: var(--primary);
-      background: rgba(141, 27, 82, .08);
+      color: var(--green);
+      background: var(--mint);
     }
-    .theme-toggle, .menu-toggle {
+    .actions { display: flex; gap: 8px; }
+    .icon-button {
       width: 42px;
       height: 42px;
+      border: 1px solid var(--line);
       border-radius: 12px;
-      border: 1px solid var(--border);
       background: var(--surface);
-      color: var(--text);
+      color: var(--ink);
       display: grid;
       place-items: center;
     }
     .menu-toggle { display: none; }
 
     main { min-height: calc(100vh - var(--nav-height)); }
-    .page { display: none; animation: reveal .35s ease; }
-    .page.active { display: block; }
-    @keyframes reveal {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: none; }
-    }
+    .page { display: none; }
+    .page.active { display: block; animation: pageIn .45s ease both; }
+    .container { max-width: 1240px; margin: auto; padding: 34px 24px 72px; }
 
-    .container { max-width: 1180px; margin: auto; padding: 34px 22px 64px; }
     .hero {
-      min-height: 430px;
-      border-radius: 28px;
+      min-height: 480px;
+      border-radius: 34px;
       overflow: hidden;
       position: relative;
-      display: flex;
+      display: grid;
+      grid-template-columns: 1.08fr .92fr;
       align-items: center;
-      padding: 56px;
-      color: #fff;
-      background:
-        radial-gradient(circle at 88% 20%, rgba(255,255,255,.16) 0 5%, transparent 5.5%),
-        linear-gradient(120deg, rgba(78, 11, 43, .96), rgba(141, 27, 82, .86)),
-        repeating-linear-gradient(45deg, #761746 0 20px, #8d1b52 20px 40px);
+      background: linear-gradient(135deg, #075d52 0%, #087c69 58%, #20a090 100%);
       box-shadow: var(--shadow);
+      color: #fff;
     }
-    .hero::before {
+    .hero::before,
+    .hero::after {
       content: "";
       position: absolute;
-      width: 310px;
-      height: 310px;
-      left: -90px;
-      bottom: -170px;
-      border: 46px solid rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.12);
       border-radius: 50%;
-      animation: heroOrbit 18s linear infinite;
+      animation: orbit 18s linear infinite;
     }
-    .hero::after {
-      content: "+";
-      position: absolute;
-      top: 50px;
-      left: 72px;
-      color: rgba(255,255,255,.10);
-      font-size: 180px;
-      font-weight: 300;
-      line-height: 1;
-      transform: rotate(12deg);
-      animation: floatMark 7s ease-in-out infinite;
+    .hero::before { width: 520px; height: 520px; left: -290px; bottom: -330px; }
+    .hero::after { width: 260px; height: 260px; right: 30px; top: -150px; }
+    .hero-copy {
+      position: relative;
+      z-index: 2;
+      padding: 58px 64px;
     }
-    @keyframes heroOrbit {
-      to { transform: rotate(360deg); }
-    }
-    @keyframes floatMark {
-      0%, 100% { transform: translateY(0) rotate(12deg); }
-      50% { transform: translateY(-18px) rotate(22deg); }
-    }
-    .hero-content { position: relative; max-width: 650px; }
     .eyebrow {
       display: inline-flex;
       align-items: center;
       gap: 8px;
       margin-bottom: 18px;
-      padding: 8px 12px;
-      border: 1px solid rgba(255,255,255,.24);
-      background: rgba(255,255,255,.10);
+      padding: 8px 13px;
+      border: 1px solid rgba(255,255,255,.22);
+      background: rgba(255,255,255,.09);
       border-radius: 999px;
       font-size: 13px;
     }
-    .hero h1 { margin: 0 0 16px; font-size: clamp(34px, 5vw, 58px); line-height: 1.2; }
+    .eyebrow-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #bfe8dc;
+      box-shadow: 0 0 0 5px rgba(191,232,220,.12);
+    }
+    .hero h1 {
+      margin: 0 0 18px;
+      min-height: 2.45em;
+      max-width: 650px;
+      font-size: clamp(38px, 5.4vw, 66px);
+      line-height: 1.23;
+    }
     .rotating-title {
       display: inline-block;
-      min-height: 1.2em;
-      transition: opacity .35s ease, transform .35s ease;
+      transition: opacity .35s, transform .35s;
     }
-    .rotating-title.changing {
-      opacity: 0;
-      transform: translateY(12px);
+    .rotating-title.changing { opacity: 0; transform: translateY(14px); }
+    .hero p {
+      max-width: 580px;
+      margin: 0 0 28px;
+      color: rgba(255,255,255,.82);
+      line-height: 2;
     }
-    .hero p { max-width: 600px; margin: 0 0 28px; line-height: 1.9; color: rgba(255,255,255,.88); }
     .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .hero-visual {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      display: grid;
+      place-items: center;
+    }
+    .hero-seal {
+      width: min(330px, 70%);
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255,255,255,.22);
+      border-radius: 50%;
+      background: rgba(255,255,255,.08);
+      backdrop-filter: blur(10px);
+      box-shadow: inset 0 0 60px rgba(255,255,255,.06), 0 30px 60px rgba(4,63,53,.22);
+      animation: sealFloat 5s ease-in-out infinite;
+    }
+    .hero-seal svg { width: 68%; height: 68%; filter: drop-shadow(0 14px 24px rgba(0,0,0,.12)); }
+
     .btn {
       border: 0;
-      border-radius: 12px;
+      border-radius: 13px;
       padding: 13px 18px;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      transition: transform .2s ease, box-shadow .2s ease;
+      transition: .22s;
     }
-    .btn:hover { transform: translateY(-2px); }
-    .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 10px 22px rgba(141,27,82,.18); }
-    .btn-light { background: #fff; color: var(--primary); }
-    .btn-outline { border: 1px solid var(--border); background: var(--surface); color: var(--text); }
+    .btn:hover { transform: translateY(-3px); }
+    .btn-primary { background: var(--green); color: #fff; box-shadow: 0 12px 24px rgba(8,124,105,.18); }
+    .btn-light { background: #fff; color: var(--green-dark); }
+    .btn-glass { color: #fff; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22); }
+    .btn-outline { border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
 
-    .section-heading { margin: 38px 0 18px; display: flex; align-items: end; justify-content: space-between; gap: 16px; }
-    .section-heading h2 { margin: 0; font-size: clamp(24px, 3vw, 34px); }
+    .section-heading { margin: 42px 0 18px; }
+    .section-heading h2 { margin: 0; font-size: clamp(25px, 3vw, 36px); }
     .section-heading p { margin: 6px 0 0; color: var(--muted); }
     .grid { display: grid; gap: 16px; }
     .grid-3 { grid-template-columns: repeat(3, 1fr); }
     .grid-2 { grid-template-columns: repeat(2, 1fr); }
     .card {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 22px;
-      box-shadow: 0 8px 24px rgba(105,16,57,.04);
-      transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 8px 24px rgba(7,93,82,.03);
+      transition: transform .25s, border-color .25s, box-shadow .25s;
     }
     .card:hover {
       transform: translateY(-7px);
-      border-color: rgba(141,27,82,.28);
-      box-shadow: 0 18px 36px rgba(105,16,57,.10);
+      border-color: rgba(8,124,105,.32);
+      box-shadow: 0 18px 38px rgba(7,93,82,.09);
     }
     .card-icon {
-      width: 46px;
-      height: 46px;
-      border-radius: 14px;
+      width: 50px;
+      height: 50px;
+      margin-bottom: 15px;
       display: grid;
       place-items: center;
-      background: rgba(141,27,82,.09);
-      color: var(--primary);
-      font-size: 22px;
-      margin-bottom: 14px;
+      border-radius: 16px;
+      background: var(--mint);
+      color: var(--green);
+      font-size: 24px;
     }
     .card h3 { margin: 0 0 8px; }
-    .card p { margin: 0; color: var(--muted); line-height: 1.8; }
+    .card p { margin: 0; color: var(--muted); line-height: 1.9; }
 
     .leadership-card { text-align: center; }
     .avatar {
-      width: 112px;
-      height: 112px;
+      width: 118px;
+      height: 118px;
       margin: 0 auto 16px;
       display: grid;
       place-items: center;
+      border: 1px solid var(--line);
       border-radius: 50%;
-      background: linear-gradient(145deg, #fff, #efdae4);
-      border: 5px solid var(--surface);
-      box-shadow: 0 0 0 2px var(--border);
-      color: var(--primary);
-      font-size: 44px;
+      background: linear-gradient(145deg, var(--surface), var(--mint));
+      color: var(--green);
     }
-    [data-theme="dark"] .avatar { background: linear-gradient(145deg, #34232e, #241923); }
-    .role { color: var(--primary); font-weight: 700; margin: 5px 0 10px; }
-    .prototype { display: inline-block; margin-top: 12px; color: var(--muted); font-size: 12px; }
+    .avatar svg { width: 58px; height: 58px; }
 
     .status-card { position: relative; overflow: hidden; }
     .status-card::before {
@@ -300,56 +275,48 @@
       position: absolute;
       inset: 0 auto 0 0;
       width: 5px;
-      background: var(--primary);
+      background: var(--green);
     }
-    .status-card.closed::before { background: #9d9aa0; }
     .status {
       display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 12px;
-      padding: 6px 9px;
+      padding: 6px 10px;
       border-radius: 999px;
-      background: #edf7ef;
-      color: #247337;
+      background: var(--mint);
+      color: var(--green);
+      font-size: 12px;
     }
-    [data-theme="dark"] .status { background: #19351f; color: #98d5a5; }
-    .status.closed-status { background: #efedef; color: #777179; }
-    [data-theme="dark"] .status.closed-status { background: #312a30; color: #bcb4b9; }
-    .status-meta { display: flex; justify-content: space-between; align-items: center; margin: 16px 0; color: var(--muted); font-size: 13px; }
-
+    .status.closed-status { background: #efefed; color: #777b79; }
+    [data-theme="dark"] .status.closed-status { background: #29312f; color: #bac4c1; }
+    .status-meta { display: flex; justify-content: space-between; gap: 12px; margin: 16px 0; color: var(--muted); font-size: 13px; }
     .list { margin: 14px 0 0; padding: 0; list-style: none; }
-    .list li { position: relative; padding: 8px 28px 8px 0; line-height: 1.7; color: var(--muted); }
+    .list li { position: relative; padding: 8px 30px 8px 0; color: var(--muted); line-height: 1.8; }
     .list li::before {
       content: "✓";
       position: absolute;
       right: 0;
-      width: 20px;
-      height: 20px;
+      width: 21px;
+      height: 21px;
       display: grid;
       place-items: center;
       border-radius: 50%;
-      background: rgba(141,27,82,.09);
-      color: var(--primary);
+      background: var(--mint);
+      color: var(--green);
       font-size: 12px;
     }
+    .rank-card { border-right: 5px solid var(--green); }
+    .rank-card h3 { color: var(--green); }
+    .rank-card ol { margin: 12px 0 0; padding-right: 24px; color: var(--muted); line-height: 2.1; }
+    .rank-card li::marker { color: var(--green); font-weight: 700; }
 
-    .rank-card { border-right: 5px solid var(--primary); }
-    .rank-card h3 { color: var(--primary); }
-    .rank-card ul, .rank-card ol { margin: 12px 0 0; padding-right: 24px; line-height: 2; color: var(--muted); }
-    .rank-card ol li::marker { color: var(--primary); font-weight: 700; }
-
-    .notice {
-      margin-top: 28px;
-      border: 1px solid #dec9b8;
-      background: #fff8ef;
-      color: #725334;
-      border-radius: 14px;
+    .prototype-notice {
+      margin-top: 26px;
       padding: 16px 18px;
+      border: 1px solid #cbd9d5;
+      border-radius: 14px;
+      background: var(--surface);
+      color: var(--muted);
       line-height: 1.8;
     }
-    [data-theme="dark"] .notice { background: #33291f; border-color: #574433; color: #decab4; }
-
     .discord-float {
       position: fixed;
       left: 22px;
@@ -364,10 +331,17 @@
       color: #fff;
       box-shadow: 0 12px 28px rgba(88,101,242,.32);
       text-decoration: none;
+      transition: .22s;
     }
+    .discord-float:hover { transform: translateY(-5px) rotate(-4deg); }
     .discord-float svg { width: 30px; height: 30px; }
 
-    @media (max-width: 900px) {
+    @keyframes pageIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    @keyframes orbit { to { transform: rotate(360deg); } }
+    @keyframes sealFloat { 0%,100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-14px) rotate(1deg); } }
+    @keyframes loaderPulse { 50% { transform: scale(.94); opacity: .72; } }
+
+    @media (max-width: 950px) {
       .nav-links {
         position: absolute;
         top: calc(var(--nav-height) - 1px);
@@ -375,7 +349,7 @@
         left: 12px;
         display: none;
         padding: 10px;
-        border: 1px solid var(--border);
+        border: 1px solid var(--line);
         border-radius: 16px;
         background: var(--surface);
         box-shadow: var(--shadow);
@@ -384,59 +358,69 @@
       .nav-link { text-align: right; }
       .menu-toggle { display: grid; }
       .grid-3 { grid-template-columns: repeat(2, 1fr); }
-      .hero { padding: 42px 34px; }
+      .hero { grid-template-columns: 1fr 220px; }
+      .hero-copy { padding: 44px 38px; }
     }
     @media (max-width: 620px) {
-      :root { --nav-height: 68px; }
+      :root { --nav-height: 70px; }
       .nav { padding: 0 14px; }
-      .brand-mark { width: 42px; height: 42px; border-radius: 12px; }
-      .brand-text strong { font-size: 15px; }
-      .brand-text span { display: none; }
+      .brand svg { width: 46px; height: 46px; }
+      .brand strong { font-size: 15px; }
+      .brand span { display: none; }
       .container { padding: 18px 14px 48px; }
-      .hero { min-height: 390px; padding: 32px 22px; border-radius: 20px; }
-      .hero h1 { font-size: 34px; }
+      .hero { min-height: 520px; grid-template-columns: 1fr; border-radius: 24px; }
+      .hero-copy { align-self: end; padding: 34px 24px 28px; }
+      .hero h1 { min-height: 2.4em; font-size: 36px; }
       .hero p { font-size: 14px; }
+      .hero-visual { position: absolute; top: 18px; left: 24px; width: 100px; height: 100px; }
+      .hero-seal { width: 100%; opacity: .76; }
       .grid-3, .grid-2 { grid-template-columns: 1fr; }
-      .section-heading { align-items: start; }
+      .status-meta { flex-direction: column; }
       .discord-float { left: 14px; bottom: 14px; }
     }
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
-        scroll-behavior: auto !important;
-      }
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
     }
   </style>
 </head>
 <body>
-  <div class="loader" id="loader" aria-label="جار التحميل">
-    <div class="loader-card">
-      <div class="loader-mark"></div>
-      <strong>وزارة الصحة</strong>
+  <div class="loader" id="loader">
+    <div class="loader-logo" aria-label="جار التحميل">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <circle cx="60" cy="60" r="56" fill="#087c69"/>
+        <path d="M60 24v72M24 60h72" stroke="#fff" stroke-width="15" stroke-linecap="round"/>
+        <circle cx="60" cy="60" r="48" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="2"/>
+      </svg>
     </div>
   </div>
 
   <header class="topbar">
-    <nav class="nav" aria-label="التنقل الرئيسي">
+    <nav class="nav">
       <a class="brand" href="#" data-page="home">
-        <div class="brand-mark" aria-label="شعار وزارة الصحة">+</div>
-        <div class="brand-text">
-          <strong>وزارة الصحة</strong>
-          <span>بوابة الخدمات التابعة لـ KR</span>
+        <svg viewBox="0 0 120 120" aria-label="وزارة الصحة السعودية">
+          <circle cx="60" cy="60" r="56" fill="#087c69"/>
+          <circle cx="60" cy="60" r="47" fill="none" stroke="#fff" stroke-opacity=".42" stroke-width="2"/>
+          <path d="M60 25v70M25 60h70" stroke="#fff" stroke-width="15" stroke-linecap="round"/>
+          <path d="M60 25c-13 9-19 20-19 34M60 95c13-9 19-20 19-34" fill="none" stroke="#dcefe9" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <strong>وزارة الصحة السعودية</strong>
+          <span>المملكة العربية السعودية</span>
         </div>
       </a>
 
       <div class="nav-links" id="navLinks">
         <button class="nav-link active" data-page="home">الرئيسية</button>
         <button class="nav-link" data-page="leadership">قيادة الوزارة</button>
-        <button class="nav-link" data-page="applications">حالة التقديمات</button>
-        <button class="nav-link" data-page="services">الأنظمة والخدمات</button>
-        <button class="nav-link" data-page="ranks">الرتب والمناصب</button>
+        <button class="nav-link" data-page="applications">التقديمات</button>
+        <button class="nav-link" data-page="services">الخدمات</button>
+        <button class="nav-link" data-page="ranks">الرتب</button>
       </div>
 
-      <button class="theme-toggle" id="themeToggle" type="button" aria-label="تغيير الوضع">◐</button>
-      <button class="menu-toggle" id="menuToggle" type="button" aria-label="فتح القائمة">☰</button>
+      <div class="actions">
+        <button class="icon-button" id="themeToggle" type="button" aria-label="تغيير الوضع">◐</button>
+        <button class="icon-button menu-toggle" id="menuToggle" type="button" aria-label="فتح القائمة">☰</button>
+      </div>
     </nav>
   </header>
 
@@ -444,235 +428,101 @@
     <section class="page active" id="home">
       <div class="container">
         <div class="hero">
-          <div class="hero-content">
-            <div class="eyebrow">البوابة الرسمية للخدمات الصحية</div>
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="eyebrow-dot"></span>بوابة الصحة الوطنية</div>
             <h1><span class="rotating-title" id="rotatingTitle">صحتكم مسؤولية، وخدمتكم شرف</span></h1>
-            <p>تجربة موحدة للتعرف على أنظمة وزارة الصحة، التقديم للوظائف والمناصب، ومتابعة حالتك داخل سيرفر KR.</p>
+            <p>منصة موحدة للتعرف على الخدمات الصحية، متابعة التقديمات والانضمام إلى فرق الرعاية داخل سيرفر KR.</p>
             <div class="hero-actions">
-              <button class="btn btn-light" data-page="applications">عرض التقديمات</button>
-              <button class="btn" style="background:rgba(255,255,255,.14); color:#fff; border:1px solid rgba(255,255,255,.25)" data-page="services">استكشاف الخدمات</button>
+              <button class="btn btn-light" data-page="applications">استعرض التقديمات</button>
+              <button class="btn btn-glass" data-page="services">استكشف الخدمات</button>
+            </div>
+          </div>
+          <div class="hero-visual" aria-hidden="true">
+            <div class="hero-seal">
+              <svg viewBox="0 0 120 120">
+                <circle cx="60" cy="60" r="56" fill="#fff"/>
+                <circle cx="60" cy="60" r="48" fill="none" stroke="#087c69" stroke-width="3"/>
+                <path d="M60 25v70M25 60h70" stroke="#087c69" stroke-width="14" stroke-linecap="round"/>
+              </svg>
             </div>
           </div>
         </div>
 
         <div class="section-heading">
-          <div>
-            <h2>مميزات البوابة</h2>
-            <p>خدمات واضحة ومنظمة تسهّل الوصول</p>
-          </div>
+          <h2>خدماتنا المتميزة</h2>
+          <p>رعاية متكاملة بجهد منظم ومسؤول</p>
         </div>
         <div class="grid grid-3">
-          <article class="card">
-            <div class="card-icon">⚕</div>
-            <h3>خدمة الإسعاف</h3>
-            <p>إرشادات منظمة لطلب المساعدة وتحديد نوع الحالة والعلاج المطلوب.</p>
-          </article>
-          <article class="card">
-            <div class="card-icon">✓</div>
-            <h3>متابعة التقديمات</h3>
-            <p>اطّلع على الفرص المتاحة وحالة التقديمات والموعد النهائي بكل وضوح.</p>
-          </article>
-          <article class="card">
-            <div class="card-icon">♜</div>
-            <h3>الترتيب الوظيفي</h3>
-            <p>تعرف على القيادة والكادر الطبي والإسعافي ومستويات الصلاحيات.</p>
-          </article>
+          <article class="card"><div class="card-icon">⚕</div><h3>الاستجابة الطبية</h3><p>تنظيم الإسعاف والحالات الطارئة بأعلى درجات السرعة والوضوح.</p></article>
+          <article class="card"><div class="card-icon">✓</div><h3>متابعة التقديمات</h3><p>اطلع على الفرص المتاحة وحالة طلبك وخطوات الانضمام بسهولة.</p></article>
+          <article class="card"><div class="card-icon">♜</div><h3>المسار الوظيفي</h3><p>تعرف على الرتب والمسارات الطبية والإدارية داخل الوزارة.</p></article>
         </div>
 
-        <div class="section-heading">
-          <div>
-            <h2>كلمة القيادة</h2>
-            <p>رسالة ترحيب من إدارة وزارة الصحة</p>
-          </div>
+        <div class="section-heading"><h2>كلمة القيادة</h2></div>
+        <div class="card" style="border-right:5px solid var(--green)">
+          <p style="color:var(--ink);font-size:17px">نعمل معًا لتقديم رعاية صحية موثوقة، وتطوير بيئة عمل آمنة ومهنية تسخر خبراتنا لخدمة المجتمع.</p>
+          <strong style="display:block;margin-top:14px;color:var(--green)">قيادة وزارة الصحة — سيرفر KR</strong>
         </div>
-        <div class="card" style="border-right:5px solid var(--primary)">
-          <p style="font-size:17px; color:var(--text)">نفتخر بتقديم بيئة صحية منظمة وموثوقة لكل أفراد المجتمع. هدفنا رفع جودة الاستجابة، وتعزيز العمل الجماعي، وتوفير الفرص الوظيفية بمنظومة عادلة وشفافة.</p>
-          <strong style="display:block; margin-top:14px; color:var(--primary)">قيادة وزارة الصحة - سيرفر KR</strong>
-        </div>
-
-        <div class="notice">
-          تنويه: هذا الموقع نموذج عرض تجريبي تابع لسيرفر KR ولا يمثل جهة حكومية رسمية أو مصدرًا قانونيًا موثوقًا للمعلومات الواقعية.
-        </div>
+        <div class="prototype-notice">تنويه: هذا نموذج عرض تجريبي لسيرفر KR، ولا يمثل منصة حكومية رسمية أو مصدرًا قانونيًا للمعلومات الصحية.</div>
       </div>
     </section>
 
     <section class="page" id="leadership">
       <div class="container">
-        <div class="section-heading">
-          <div>
-            <h2>قيادة الوزارة</h2>
-            <p>الهيكل القيادي ومسؤوليات الإدارة العليا</p>
-          </div>
-        </div>
+        <div class="section-heading"><h2>قيادة الوزارة</h2><p>الهيكل القيادي ومسؤوليات الإدارة العليا</p></div>
         <div class="grid grid-3">
-          <article class="card leadership-card">
-            <div class="avatar">✚</div>
-            <h3>وزير الصحة</h3>
-            <p>الإشراف العام على الخطط التشغيلية والسياسات الصحية داخل سيرفر KR.</p>
-          </article>
-          <article class="card leadership-card">
-            <div class="avatar">✚</div>
-            <h3>نائب وزير الصحة</h3>
-            <p>متابعة التطوير التنظيمي ورفع جاهزية الفرق والكوادر الصحية.</p>
-          </article>
-          <article class="card leadership-card">
-            <div class="avatar">✚</div>
-            <h3>المستشار الصحي</h3>
-            <p>تقديم الاستشارات المهنية ودعم القرارات الطبية والإدارية.</p>
-          </article>
+          <article class="card leadership-card"><div class="avatar"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3"><circle cx="32" cy="32" r="27"/><path d="M32 14v36M14 32h36"/></svg></div><h3>وزير الصحة</h3><p>الإشراف العام على الخطط والسياسات الصحية.</p></article>
+          <article class="card leadership-card"><div class="avatar"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3"><circle cx="32" cy="32" r="27"/><path d="M32 14v36M14 32h36"/></svg></div><h3>نائب وزير الصحة</h3><p>متابعة التطوير التنظيمي وجاهزية الفرق.</p></article>
+          <article class="card leadership-card"><div class="avatar"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3"><circle cx="32" cy="32" r="27"/><path d="M32 14v36M14 32h36"/></svg></div><h3>المستشار الصحي</h3><p>دعم القرارات الطبية والإدارية بالمقترحات المهنية.</p></article>
         </div>
       </div>
     </section>
 
     <section class="page" id="applications">
       <div class="container">
-        <div class="section-heading">
-          <div>
-            <h2>حالة التقديمات</h2>
-            <p>تابع الفرص المفتوحة وأرسل طلبك عبر القنوات المعتمدة</p>
-          </div>
-        </div>
+        <div class="section-heading"><h2>حالة التقديمات</h2><p>تابع الفرص المتاحة وطلبات الانضمام</p></div>
         <div class="grid grid-2">
-          <article class="card status-card">
-            <div class="status">مفتوح حاليًا</div>
-            <h3>تقديم الكادر الطبي</h3>
-            <p>مطلوب أطباء وفنيون مؤهلون للعمل وفق الأنظمة المعتمدة.</p>
-            <div class="status-meta"><span>يفتح باب التقديم: متاح</span><b>المستوى: متقدم</b></div>
-            <a class="btn btn-primary" href="#form-link" onclick="return false">فتح نموذج التقديم</a>
-          </article>
-          <article class="card status-card">
-            <div class="status">مفتوح حاليًا</div>
-            <h3>تقديم الطاقم الإسعافي</h3>
-            <p>فرصة الانضمام لفرق الاستجابة والتعامل مع الحالات الطارئة.</p>
-            <div class="status-meta"><span>يفتح باب التقديم: متاح</span><b>المستوى: مبتدئ</b></div>
-            <a class="btn btn-primary" href="#form-link" onclick="return false">فتح نموذج التقديم</a>
-          </article>
-          <article class="card status-card closed">
-            <div class="status status closed-status">مغلق حاليًا</div>
-            <h3>تقديم المناصب القيادية</h3>
-            <p>التقديم حاليًا غير متاح وسيتم الإعلان عند فتح الدورة التالية.</p>
-            <div class="status-meta"><span>الحالة: قيد المراجعة</span><b>المستوى: قيادي</b></div>
-            <button class="btn btn-outline" type="button" disabled>التقديم مغلق</button>
-          </article>
-          <article class="card status-card closed">
-            <div class="status closed-status">مغلق حاليًا</div>
-            <h3>التدريب الصحي المؤسسي</h3>
-            <p>اكتمل التسجيل في الدورة الحالية، ترقب الإعلان عن الدورة القادمة.</p>
-            <div class="status-meta"><span>الحالة: مكتمل</span><b>المستوى: تدريب</b></div>
-            <button class="btn btn-outline" type="button" disabled>التقديم مغلق</button>
-          </article>
+          <article class="card status-card"><span class="status">مفتوح حاليًا</span><h3>الكادر الطبي</h3><p>فرص للأطباء والفنيين المؤهلين وفق الأنظمة المعتمدة.</p><div class="status-meta"><span>التقديم متاح</span><b>مستوى متقدم</b></div><button class="btn btn-primary" type="button">فتح التقديم</button></article>
+          <article class="card status-card"><span class="status">مفتوح حاليًا</span><h3>الطاقم الإسعافي</h3><p>الانضمام إلى فرق الاستجابة والتعامل مع الحالات الطارئة.</p><div class="status-meta"><span>التقديم متاح</span><b>مستوى مبتدئ</b></div><button class="btn btn-primary" type="button">فتح التقديم</button></article>
+          <article class="card status-card"><span class="status closed-status">مغلق حاليًا</span><h3>المناصب القيادية</h3><p>سيتم الإعلان عند فتح الدورة التالية.</p><div class="status-meta"><span>قيد المراجعة</span><b>مستوى قيادي</b></div><button class="btn btn-outline" type="button" disabled>التقديم مغلق</button></article>
+          <article class="card status-card"><span class="status closed-status">مغلق حاليًا</span><h3>التدريب الصحي</h3><p>اكتمل التسجيل في الدورة الحالية.</p><div class="status-meta"><span>الدورة مكتملة</span><b>مستوى تدريب</b></div><button class="btn btn-outline" type="button" disabled>التقديم مغلق</button></article>
         </div>
       </div>
     </section>
 
     <section class="page" id="services">
       <div class="container">
-        <div class="section-heading">
-          <div>
-            <h2>الأنظمة والخدمات</h2>
-            <p>تعليمات أساسية للخدمة والاستجابة</p>
-          </div>
-        </div>
+        <div class="section-heading"><h2>الأنظمة والخدمات</h2><p>تعليمات أساسية للرعاية والاستجابة</p></div>
         <div class="grid grid-2">
-          <article class="card">
-            <div class="card-icon">🚑</div>
-            <h3>طلب الإسعاف</h3>
-            <ul class="list">
-              <li>حدّد الموقع بدقة واربطه برمز واضح للمكان.</li>
-              <li>اذكر الحالة الصحية والعدد التقريبي للمصابين.</li>
-              <li>تجنب الإرسال المتكرر والتزم بتعليمات المنسق.</li>
-              <li>ابق متاحًا للتواصل حتى وصول الفريق.</li>
-            </ul>
-          </article>
-          <article class="card">
-            <div class="card-icon">📋</div>
-            <h3>شروط القبول</h3>
-            <ul class="list">
-              <li>الالتزام بقواعد السيرفر وعدم مخالفة الأنظمة.</li>
-              <li>امتلاك خبرة مناسبة للرتبة أو الرغبة بالتدريب.</li>
-              <li>التفاعل المهني واحترام زملاء العمل والقيادة.</li>
-              <li>استكمال المقابلة والتدريب عند طلبهما.</li>
-            </ul>
-          </article>
-          <article class="card">
-            <div class="card-icon">🩺</div>
-            <h3>الشهادات الصحية</h3>
-            <ul class="list">
-              <li>شهادة طبية للترخيص بالعمل داخل الجهة.</li>
-              <li>شهادة إسعافات أولية للطاقم الميداني.</li>
-              <li>شهادة تدريبية خاصة بمستوى الرتبة المطلوبة.</li>
-              <li>تحديث المستندات عند انتهاء صلاحيتها.</li>
-            </ul>
-          </article>
-          <article class="card">
-            <div class="card-icon">🛡</div>
-            <h3>الأمن والاستجابة</h3>
-            <ul class="list">
-              <li>لا تشارك البيانات الشخصية الحساسة علنًا.</li>
-              <li>لا تستخدم جهة الوزارة إلا للأغراض المخصصة لها.</li>
-              <li>التواصل مع الطوارئ عبر القنوات المعتمدة.</li>
-              <li>بلغ عن الأخطاء أو سوء الاستخدام فورًا.</li>
-            </ul>
-          </article>
+          <article class="card"><div class="card-icon">🚑</div><h3>طلب الإسعاف</h3><ul class="list"><li>حدّد الموقع بدقة.</li><li>اذكر الحالة وعدد المصابين.</li><li>ابق متاحًا للتواصل حتى الوصول.</li></ul></article>
+          <article class="card"><div class="card-icon">📋</div><h3>شروط القبول</h3><ul class="list"><li>الالتزام بقواعد السيرفر.</li><li>امتلاك خبرة مناسبة للرغبة الوظيفية.</li><li>احترام زملاء العمل والقيادة.</li></ul></article>
+          <article class="card"><div class="card-icon">🩺</div><h3>الشهادات الصحية</h3><ul class="list"><li>شهادة طبية للعمل بالجهة.</li><li>شهادة إسعافات أولية.</li><li>شهادات خاصة بمستوى الرتبة.</li></ul></article>
+          <article class="card"><div class="card-icon">🛡</div><h3>الأمن والاستجابة</h3><ul class="list"><li>حماية المعلومات الشخصية.</li><li>التواصل عبر القنوات المعتمدة.</li><li>الإبلاغ عن الأخطاء فورًا.</li></ul></article>
         </div>
       </div>
     </section>
 
     <section class="page" id="ranks">
       <div class="container">
-        <div class="section-heading">
-          <div>
-            <h2>الرتب والمناصب</h2>
-            <p>السلم الوظيفي المعتمد داخل وزارة الصحة</p>
-          </div>
-        </div>
+        <div class="section-heading"><h2>الرتب والمناصب</h2><p>السلم الوظيفي داخل وزارة الصحة</p></div>
         <div class="grid grid-2">
-          <article class="card rank-card">
-            <h3>مسار التمريض</h3>
-            <p>التدرج الوظيفي للكادر التمريضي.</p>
-            <ol>
-              <li>صحي مبتدئ</li>
-              <li>ممرض</li>
-              <li>ممرض متمرس</li>
-              <li>ممرض خبير</li>
-            </ol>
-          </article>
-          <article class="card rank-card">
-            <h3>مسار الطب والتخصصات</h3>
-            <p>التدرج الوظيفي للأطباء والاختصاصيين.</p>
-            <ol>
-              <li>دكتور</li>
-              <li>دكتور متمرس</li>
-              <li>دكتور خبير</li>
-              <li>مساعد جراح</li>
-              <li>جراح</li>
-              <li>أخصائي</li>
-              <li>استشاري</li>
-              <li>بروفيسور</li>
-            </ol>
-          </article>
+          <article class="card rank-card"><h3>مسار التمريض</h3><p>التدرج الوظيفي للكادر التمريضي.</p><ol><li>صحي مبتدئ</li><li>ممرض</li><li>ممرض متمرس</li><li>ممرض خبير</li></ol></article>
+          <article class="card rank-card"><h3>مسار الطب والتخصصات</h3><p>التدرج الوظيفي للأطباء والاختصاصيين.</p><ol><li>دكتور</li><li>دكتور متمرس</li><li>دكتور خبير</li><li>مساعد جراح</li><li>جراح</li><li>أخصائي</li><li>استشاري</li><li>بروفيسور</li></ol></article>
         </div>
       </div>
     </section>
   </main>
 
   <a class="discord-float" href="https://discord.gg/ksa-roleplay" target="_blank" rel="noopener noreferrer" aria-label="الانضمام إلى ديسكورد">
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M20.32 4.37A18.27 18.27 0 0 0 15.7 2.9l-.57 1.18a16.9 16.9 0 0 0-6.26 0L8.3 2.9a18.4 18.4 0 0 0-4.63 1.47A19.1 19.1 0 0 0 1.2 17.1a18.4 18.4 0 0 0 5.63 2.82l1.34-2.08a11.9 11.9 0 0 1-2.1-1.02l.51-.39a13.2 13.2 0 0 0 11.84 0l.51.39c-.69.4-1.4.74-2.13 1.02l1.34 2.08a18.4 18.4 0 0 0 5.63-2.82 18.9 18.9 0 0 0-2.45-12.73ZM8.7 14.6c-1.08 0-1.97-.99-1.97-2.21S7.6 10.18 8.7 10.18c1.1 0 1.99.99 1.97 2.21 0 1.22-.87 2.21-1.97 2.21Zm6.6 0c-1.08 0-1.97-.99-1.97-2.21s.87-2.21 1.97-2.21c1.1 0 1.99.99 1.97 2.21 0 1.22-.87 2.21-1.97 2.21Z"/>
-    </svg>
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.32 4.37A18.27 18.27 0 0 0 15.7 2.9l-.57 1.18a16.9 16.9 0 0 0-6.26 0L8.3 2.9a18.4 18.4 0 0 0-4.63 1.47A19.1 19.1 0 0 0 1.2 17.1a18.4 18.4 0 0 0 5.63 2.82l1.34-2.08a11.9 11.9 0 0 1-2.1-1.02l.51-.39a13.2 13.2 0 0 0 11.84 0l.51.39c-.69.4-1.4.74-2.13 1.02l1.34 2.08a18.4 18.4 0 0 0 5.63-2.82 18.9 18.9 0 0 0-2.45-12.73ZM8.7 14.6c-1.08 0-1.97-.99-1.97-2.21S7.6 10.18 8.7 10.18c1.1 0 1.99.99 1.97 2.21 0 1.22-.87 2.21-1.97 2.21Zm6.6 0c-1.08 0-1.97-.99-1.97-2.21s.87-2.21 1.97-2.21c1.1 0 1.99.99 1.97 2.21 0 1.22-.87 2.21-1.97 2.21Z"/></svg>
   </a>
 
   <script>
-    if (location.protocol === "http:" &&
-        location.hostname !== "localhost" &&
-        location.hostname !== "127.0.0.1") {
+    if (location.protocol === "http:" && !["localhost","127.0.0.1"].includes(location.hostname)) {
       location.replace("https://" + location.host + location.pathname + location.search + location.hash);
     }
-
     const loader = document.getElementById("loader");
-    window.addEventListener("load", () => {
-      setTimeout(() => loader.classList.add("hidden"), 550);
-    });
+    window.addEventListener("load", () => setTimeout(() => loader.classList.add("hidden"), 550));
 
     const rotatingTitle = document.getElementById("rotatingTitle");
     const heroTitles = [
@@ -682,19 +532,13 @@
       "معًا لصحة أقوى",
       "جودة الرعاية تبدأ معنا"
     ];
-    const browserTitles = [
-      "Ministry of Health | MOH-KR",
-      "خدمات وزارة الصحة | MOH-KR",
-      "الرعاية الصحية | MOH-KR"
-    ];
     let titleIndex = 0;
-
     setInterval(() => {
       titleIndex = (titleIndex + 1) % heroTitles.length;
       rotatingTitle.classList.add("changing");
       setTimeout(() => {
         rotatingTitle.textContent = heroTitles[titleIndex];
-        document.title = browserTitles[titleIndex % browserTitles.length];
+        document.title = titleIndex % 2 ? "خدمات وزارة الصحة | MOH-KR" : "وزارة الصحة السعودية | MOH-KR";
         rotatingTitle.classList.remove("changing");
       }, 350);
     }, 3200);
@@ -702,38 +546,29 @@
     const pages = document.querySelectorAll(".page");
     function showPage(pageName) {
       pages.forEach(page => page.classList.toggle("active", page.id === pageName));
-      document.querySelectorAll(".nav-link").forEach(link => {
-        link.classList.toggle("active", link.dataset.page === pageName);
-      });
+      document.querySelectorAll(".nav-link").forEach(link => link.classList.toggle("active", link.dataset.page === pageName));
       document.getElementById("navLinks").classList.remove("open");
       history.replaceState(null, "", "#" + pageName);
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
-
     document.querySelectorAll("[data-page]").forEach(control => {
       control.addEventListener("click", event => {
         event.preventDefault();
         showPage(control.dataset.page);
       });
     });
-
     document.getElementById("menuToggle").addEventListener("click", () => {
       document.getElementById("navLinks").classList.toggle("open");
     });
-
     const themeToggle = document.getElementById("themeToggle");
-    const savedTheme = localStorage.getItem("kr-health-theme");
-    if (savedTheme === "dark") document.documentElement.dataset.theme = "dark";
-
+    if (localStorage.getItem("moh-theme") === "dark") document.documentElement.dataset.theme = "dark";
+    themeToggle.textContent = document.documentElement.dataset.theme === "dark" ? "☀" : "◐";
     themeToggle.addEventListener("click", () => {
       const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
       document.documentElement.dataset.theme = nextTheme === "dark" ? "dark" : "";
-      localStorage.setItem("kr-health-theme", nextTheme);
+      localStorage.setItem("moh-theme", nextTheme);
       themeToggle.textContent = nextTheme === "dark" ? "☀" : "◐";
     });
-
-    themeToggle.textContent = document.documentElement.dataset.theme === "dark" ? "☀" : "◐";
-
     const initialPage = location.hash.slice(1);
     if ([...pages].some(page => page.id === initialPage)) showPage(initialPage);
   </script>
