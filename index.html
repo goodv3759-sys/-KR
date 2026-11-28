@@ -331,19 +331,25 @@
     .chat-layout {
       max-width: 900px;
       margin: 20px auto 0;
-      overflow: hidden;
+      overflow: visible;
       border: 1px solid var(--line);
       border-radius: 24px;
       background: var(--surface);
       box-shadow: var(--shadow);
     }
     .chat-header {
+      position: sticky;
+      top: var(--nav-height);
+      z-index: 20;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
       padding: 16px 20px;
       border-bottom: 1px solid var(--line);
+      border-radius: 24px 24px 0 0;
+      background: color-mix(in srgb, var(--surface) 96%, transparent);
+      backdrop-filter: blur(14px);
     }
     .chat-agent { display: flex; align-items: center; gap: 12px; }
     .chat-agent-icon {
@@ -550,7 +556,7 @@
       .status-meta { flex-direction: column; }
       .discord-float { left: 14px; bottom: 14px; }
       .chat-layout { margin: 12px -2px 0; border-radius: 18px; }
-      .chat-header { padding: 12px; gap: 8px; }
+      .chat-header { padding: 12px; gap: 8px; border-radius: 18px 18px 0 0; }
       .chat-agent { min-width: 0; }
       .chat-agent-icon { width: 42px; height: 42px; flex: 0 0 auto; }
       .chat-agent strong { font-size: 14px; }
